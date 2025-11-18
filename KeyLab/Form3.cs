@@ -116,8 +116,8 @@ namespace KeyLab
             else
             {
                 countdownTimer.Stop();
-                //SendKeys.Send(textBox1.Text);
-                SendKeys.Send(KeyValue.ToString().ToLower());
+                SendKeys.Send(textBox1.Text.ToLower());
+                //SendKeys.Send(KeyValue.ToString().ToLower());
                 labelCountdown.Text = "Time's up!";
                 //SendKeys.Send("{F1}");
             }
@@ -187,6 +187,15 @@ namespace KeyLab
             var NewSecVar = new int();
             NewSecVar = int.Parse(NewSecBox.Text);
             comboBox1.Items.Add(NewSecVar);
+
+            List<int> secNumberList = comboBox1.Items.Cast<int>().ToList();
+            secNumberList.Sort();
+            comboBox1.Items.Clear();
+            foreach (int num in secNumberList)
+            {
+                comboBox1.Items.Add(num);
+            }
+            comboBox1.SelectedIndex = 0;
         }
 
         private void NewSecBox_KeyPress(object sender, KeyPressEventArgs e)
