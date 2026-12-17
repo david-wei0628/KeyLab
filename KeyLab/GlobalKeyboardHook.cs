@@ -105,5 +105,49 @@ namespace KeyLab
             public uint time;
             public IntPtr dwExtraInfo;
         }
+
+        // 常數
+        private const uint INPUT_KEYBOARD = 1;
+        private const uint KEYEVENTF_SCANCODE = 0x0008;
+        private const uint KEYEVENTF_KEYUP = 0x0002;
+
+        // ASCII → ScanCode
+        public static uint ASCII_To_ScanCode(int ascii)
+        {
+            uint vk = (uint)ascii;
+
+            return MapVirtualKey(vk, 0);
+        }
+
+        public bool SendKey(int ascii)
+        {
+            uint scanCode = ASCII_To_ScanCode(ascii);
+
+            if (scanCode == 0)
+                return false;
+
+            INPUT[] inputs = new INPUT[2];
+
+            // KeyDown
+            inputs[0].type = INPUT_KEYBOARD;
+            inputs[0].U.ki.wVk = 0;
+            inputs[0].U.ki.wScan = (ushort)scanCode;
+            inputs[0].U.ki.dwFlags = KEYEVENTF_SCANCODE;
+
+            // KeyUp
+            inputs[1].type = INPUT_KEYBOARD;
+            inputs[1].U.ki.wVk = 0;
+            inputs[1].U.ki.wScan = (ushort)scanCode;
+            inputs[1].U.ki.dwFlags =
+                KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP;
+
+            uint result = SendInput(
+                2,
+                inputs,
+                Marshal.SizeOf(typeof(INPUT))
+            );
+
+            return result == 2;
+        }
     }
 }

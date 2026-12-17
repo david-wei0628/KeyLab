@@ -16,6 +16,7 @@ namespace KeyLab
         private GlobalKeyboardHook_SendInput _SendInput;
         private int countdownValue = 10;
         private Keys KeyValue;
+        private int KeyValueAscii;
 
         public Form3()
         {
@@ -42,7 +43,7 @@ namespace KeyLab
             {
                 label1.Text = null;
             }
-            if (NewSecBox.Focused == false)
+            if (SecBoxList.Focused == false)
             {
                 //labelCountdown.Text = e.KeyData.ToString();
                 //label1.Text = e.KeyData.ToString();
@@ -100,7 +101,6 @@ namespace KeyLab
             //    countdownTimer.Stop();
             //    labelCountdown.Text = "Time's up!";
             //}
-
             if (countdownValue > 0)
             {
                 countdownValue--;
@@ -119,10 +119,14 @@ namespace KeyLab
             else
             {
                 countdownTimer.Stop();
-                SendKeys.Send(KeyInBox.Text.ToLower());
+                //SendKeys.Send(KeyInBox.Text.ToLower());
                 //SendKeys.Send(KeyValue.ToString().ToLower());
+
                 labelCountdown.Text = "Time's up!";
                 //SendKeys.Send("{F1}");
+
+
+                _SendInput.SendKey(KeyValueAscii);
             }
         }
 
@@ -167,6 +171,7 @@ namespace KeyLab
                 KeyInBox.Text = "{" + e.KeyCode.ToString() + "}";
             }
             KeyValue = e.KeyCode;
+            KeyValueAscii = e.KeyValue;
         }
 
         private void element_KeyPress(object sender, KeyPressEventArgs e)
@@ -188,7 +193,7 @@ namespace KeyLab
         private void NewSecBTN_Click(object sender, EventArgs e)
         {
             var NewSecVar = new int();
-            NewSecVar = int.Parse(NewSecBox.Text);
+            NewSecVar = int.Parse(SecBoxList.Text);
             comboBox1.Items.Add(NewSecVar);
 
             List<int> secNumberList = comboBox1.Items.Cast<int>().ToList();
@@ -210,34 +215,6 @@ namespace KeyLab
         {
             countdownTimer.Stop();
         }
-        /*===========================================================================================================*/
-        public bool SendKey(int ascii)
-        {
-
-            INPUT[] inputs = new INPUT[2];
-
-            // KeyDown
-            inputs[0].type = INPUT_KEYBOARD;
-            inputs[0].U.ki.wVk = 0;
-            inputs[0].U.ki.wScan = (ushort)scanCode;
-            inputs[0].U.ki.dwFlags = KEYEVENTF_SCANCODE;
-
-            // KeyUp
-            inputs[1].type = INPUT_KEYBOARD;
-            inputs[1].U.ki.wVk = 0;
-            inputs[1].U.ki.wScan = (ushort)scanCode;
-            inputs[1].U.ki.dwFlags =
-                KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP;
-
-            uint result = SendInput(
-                2,
-                inputs,
-                Marshal.SizeOf(typeof(INPUT))
-            );
-
-            return result == 2;
-        }
-
 
     }
 }

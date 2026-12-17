@@ -37,7 +37,7 @@
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.KeyInBox = new System.Windows.Forms.TextBox();
             this.NewSecText = new System.Windows.Forms.Label();
-            this.NewSecBox = new System.Windows.Forms.TextBox();
+            this.SecBoxList = new System.Windows.Forms.TextBox();
             this.NewSecBTN = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
             this.StopBTN = new System.Windows.Forms.Button();
@@ -115,14 +115,14 @@
             this.NewSecText.TabIndex = 7;
             this.NewSecText.Text = "新增秒數:";
             // 
-            // NewSecBox
+            // SecBoxList
             // 
-            this.NewSecBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.NewSecBox.Location = new System.Drawing.Point(201, 234);
-            this.NewSecBox.Name = "NewSecBox";
-            this.NewSecBox.Size = new System.Drawing.Size(58, 26);
-            this.NewSecBox.TabIndex = 8;
-            this.NewSecBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.NewSecBox_KeyPress);
+            this.SecBoxList.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.SecBoxList.Location = new System.Drawing.Point(201, 234);
+            this.SecBoxList.Name = "SecBoxList";
+            this.SecBoxList.Size = new System.Drawing.Size(58, 26);
+            this.SecBoxList.TabIndex = 8;
+            this.SecBoxList.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.NewSecBox_KeyPress);
             // 
             // NewSecBTN
             // 
@@ -164,7 +164,7 @@
             this.Controls.Add(this.StopBTN);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.NewSecBTN);
-            this.Controls.Add(this.NewSecBox);
+            this.Controls.Add(this.SecBoxList);
             this.Controls.Add(this.NewSecText);
             this.Controls.Add(this.KeyInBox);
             this.Controls.Add(this.comboBox1);
@@ -189,7 +189,7 @@
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.TextBox KeyInBox;
         private System.Windows.Forms.Label NewSecText;
-        private System.Windows.Forms.TextBox NewSecBox;
+        private System.Windows.Forms.TextBox SecBoxList;
         private System.Windows.Forms.Button NewSecBTN;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button StopBTN;
