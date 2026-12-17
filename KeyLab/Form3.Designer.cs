@@ -35,7 +35,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.KeyInBox = new System.Windows.Forms.TextBox();
             this.NewSecText = new System.Windows.Forms.Label();
             this.NewSecBox = new System.Windows.Forms.TextBox();
             this.NewSecBTN = new System.Windows.Forms.Button();
@@ -97,13 +97,13 @@
             // 
             // textBox1
             // 
-            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
-            this.textBox1.Location = new System.Drawing.Point(188, 67);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(71, 35);
-            this.textBox1.TabIndex = 6;
-            this.textBox1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBox1_KeyDown);
-            this.textBox1.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.element_KeyPress);
+            this.KeyInBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.KeyInBox.Location = new System.Drawing.Point(188, 67);
+            this.KeyInBox.Name = "textBox1";
+            this.KeyInBox.Size = new System.Drawing.Size(71, 35);
+            this.KeyInBox.TabIndex = 6;
+            this.KeyInBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBox1_KeyDown);
+            this.KeyInBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.element_KeyPress);
             // 
             // NewSecText
             // 
@@ -166,7 +166,7 @@
             this.Controls.Add(this.NewSecBTN);
             this.Controls.Add(this.NewSecBox);
             this.Controls.Add(this.NewSecText);
-            this.Controls.Add(this.textBox1);
+            this.Controls.Add(this.KeyInBox);
             this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.buttonStart);
@@ -187,7 +187,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox KeyInBox;
         private System.Windows.Forms.Label NewSecText;
         private System.Windows.Forms.TextBox NewSecBox;
         private System.Windows.Forms.Button NewSecBTN;

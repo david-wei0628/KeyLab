@@ -13,6 +13,7 @@ namespace KeyLab
     public partial class Form3 : Form
     {
         private GlobalKeyboardHook_BPlane _globalKeyboardHook;
+        private GlobalKeyboardHook_SendInput _SendInput;
         private int countdownValue = 10;
         private Keys KeyValue;
 
@@ -28,6 +29,8 @@ namespace KeyLab
             _globalKeyboardHook = new GlobalKeyboardHook_BPlane();
             _globalKeyboardHook.KeyPressed += GlobalKeyboardHook_KeyPressed;
             _globalKeyboardHook.SetHook();
+
+            _SendInput = new GlobalKeyboardHook_SendInput();
 
             label1.Text = null;
             ComboBoxItem();
@@ -51,7 +54,7 @@ namespace KeyLab
             //label3.Text += e.KeyData.ToString();
             //if (e.KeyCode == Keys.F1)
             //if (e.KeyCode == Keys.C)
-            if (e.KeyCode == KeyValue && textBox1.Focused == false)
+            if (e.KeyCode == KeyValue && KeyInBox.Focused == false)
             {
                 try
                 {
@@ -116,7 +119,7 @@ namespace KeyLab
             else
             {
                 countdownTimer.Stop();
-                SendKeys.Send(textBox1.Text.ToLower());
+                SendKeys.Send(KeyInBox.Text.ToLower());
                 //SendKeys.Send(KeyValue.ToString().ToLower());
                 labelCountdown.Text = "Time's up!";
                 //SendKeys.Send("{F1}");
@@ -151,17 +154,17 @@ namespace KeyLab
         {
             if (e.KeyCode >= Keys.A && e.KeyCode <= Keys.Z)
             {
-                textBox1.Text = e.KeyCode.ToString().ToUpper();
+                KeyInBox.Text = e.KeyCode.ToString().ToUpper();
                 //textBox1.Text = e.KeyCode.ToString().ToLower();
                 //textBox1.Text = e.KeyData.ToString(); 
             }
             else if (e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9)
             {
-                textBox1.Text = e.KeyCode.ToString().Substring(1);
+                KeyInBox.Text = e.KeyCode.ToString().Substring(1);
             }
             else if (e.KeyCode >= Keys.F1 && e.KeyCode <= Keys.F12)
             {
-                textBox1.Text = "{" + e.KeyCode.ToString() + "}";
+                KeyInBox.Text = "{" + e.KeyCode.ToString() + "}";
             }
             KeyValue = e.KeyCode;
         }
@@ -207,5 +210,34 @@ namespace KeyLab
         {
             countdownTimer.Stop();
         }
+        /*===========================================================================================================*/
+        public bool SendKey(int ascii)
+        {
+
+            INPUT[] inputs = new INPUT[2];
+
+            // KeyDown
+            inputs[0].type = INPUT_KEYBOARD;
+            inputs[0].U.ki.wVk = 0;
+            inputs[0].U.ki.wScan = (ushort)scanCode;
+            inputs[0].U.ki.dwFlags = KEYEVENTF_SCANCODE;
+
+            // KeyUp
+            inputs[1].type = INPUT_KEYBOARD;
+            inputs[1].U.ki.wVk = 0;
+            inputs[1].U.ki.wScan = (ushort)scanCode;
+            inputs[1].U.ki.dwFlags =
+                KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP;
+
+            uint result = SendInput(
+                2,
+                inputs,
+                Marshal.SizeOf(typeof(INPUT))
+            );
+
+            return result == 2;
+        }
+
+
     }
 }
