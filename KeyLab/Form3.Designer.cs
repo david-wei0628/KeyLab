@@ -95,11 +95,11 @@
             this.comboBox1.TabIndex = 5;
             this.comboBox1.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.element_KeyPress);
             // 
-            // textBox1
+            // KeyInBox
             // 
             this.KeyInBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
             this.KeyInBox.Location = new System.Drawing.Point(188, 67);
-            this.KeyInBox.Name = "textBox1";
+            this.KeyInBox.Name = "KeyInBox";
             this.KeyInBox.Size = new System.Drawing.Size(71, 35);
             this.KeyInBox.TabIndex = 6;
             this.KeyInBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBox1_KeyDown);
@@ -145,7 +145,7 @@
             this.label3.TabIndex = 11;
             this.label3.Text = "按鍵紀錄:";
             // 
-            // button1
+            // StopBTN
             // 
             this.StopBTN.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.StopBTN.Location = new System.Drawing.Point(13, 226);

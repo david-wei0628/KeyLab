@@ -12,7 +12,7 @@ namespace KeyLab
 {
     public partial class Form3 : Form
     {
-        private GlobalKeyboardHook_BPlane _globalKeyboardHook;
+        //private GlobalKeyboardHook_BPlane _globalKeyboardHook;
         private GlobalKeyboardHook_SendInput _SendInput;
         private int countdownValue = 10;
         private Keys KeyValue;
@@ -27,11 +27,12 @@ namespace KeyLab
             countdownTimer.Interval = 1000;
             countdownTimer.Tick += CountdownTimer_Tick;
 
-            _globalKeyboardHook = new GlobalKeyboardHook_BPlane();
-            _globalKeyboardHook.KeyPressed += GlobalKeyboardHook_KeyPressed;
-            _globalKeyboardHook.SetHook();
+            //_globalKeyboardHook = new GlobalKeyboardHook_BPlane();
+            //_globalKeyboardHook.KeyPressed += GlobalKeyboardHook_KeyPressed;
+            //_globalKeyboardHook.SetHook();
 
             _SendInput = new GlobalKeyboardHook_SendInput();
+            _SendInput.KeyPressed += SendInput_KeyPressed;
 
             label1.Text = null;
             ComboBoxItem();
@@ -75,9 +76,38 @@ namespace KeyLab
             }
         }
 
+        private void SendInput_KeyPressed(object sender, KeyEventArgs e)
+        {
+            if (label1.Text.Length > 20)
+            {
+                label1.Text = null;
+            }
+            if (SecBoxList.Focused == false)
+            {
+                label1.Text += e.KeyData.ToString();
+            }
+            if (e.KeyCode == KeyValue && KeyInBox.Focused == false)
+            {
+                try
+                {
+                    if (countdownValue != 0)
+                    {
+                        countdownTimer.Stop();
+                        countdownValue = 0;
+                    }
+                    CountTime();
+                }
+                catch
+                {
+
+                }
+            }
+        }
+
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            _globalKeyboardHook.Unhook();
+            //_globalKeyboardHook.Unhook();
             base.OnFormClosing(e);
         }
 
@@ -124,8 +154,6 @@ namespace KeyLab
 
                 labelCountdown.Text = "Time's up!";
                 //SendKeys.Send("{F1}");
-
-
                 _SendInput.SendKey(KeyValueAscii);
             }
         }
@@ -215,6 +243,5 @@ namespace KeyLab
         {
             countdownTimer.Stop();
         }
-
     }
 }

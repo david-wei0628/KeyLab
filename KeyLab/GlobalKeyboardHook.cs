@@ -111,6 +111,8 @@ namespace KeyLab
         private const uint KEYEVENTF_SCANCODE = 0x0008;
         private const uint KEYEVENTF_KEYUP = 0x0002;
 
+        public event EventHandler<KeyEventArgs> KeyPressed;
+
         // ASCII → ScanCode
         public static uint ASCII_To_ScanCode(int ascii)
         {
@@ -147,7 +149,9 @@ namespace KeyLab
                 Marshal.SizeOf(typeof(INPUT))
             );
 
+            KeyPressed?.Invoke(this, new KeyEventArgs((Keys)ascii));
             return result == 2;
         }
+        
     }
 }
